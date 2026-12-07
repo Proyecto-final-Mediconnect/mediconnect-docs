@@ -253,9 +253,10 @@ Hallazgos que afectan la implementación:
   desde una cuenta de prueba Marketplace; producción usa una app de una cuenta de la
   plataforma, no la personal de un integrante.
 - **Devolución de la comisión de la plataforma:** el pago reembolsado sigue mostrando
-  `application_fee` $1.000 en `fee_details` y la API no muestra los movimientos de la
-  cuenta del marketplace. Falta confirmar en la actividad de esa cuenta que la
-  comisión se devuelve en proporción (punto 4).
+  `application_fee` $1.000 en `fee_details`, y ni la API ni la actividad de la cuenta
+  Marketplace de prueba muestran la comisión ni su devolución. En sandbox no se puede
+  confirmar el punto 4: queda preguntado a soporte y, si no responden, se confirma con
+  un cobro real de monto mínimo entre cuentas del equipo.
 - **Checkout Pro o Checkout API:** el punto 1 se mantiene con Checkout Pro mientras se
   espera a soporte. Si no se resuelve, la alternativa probada es Checkout API con
   `application_fee` (ver "Embeber el pago en la app" en las alternativas), lo que
