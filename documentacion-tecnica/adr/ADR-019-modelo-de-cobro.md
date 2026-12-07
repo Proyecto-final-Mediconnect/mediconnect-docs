@@ -6,6 +6,7 @@
 - **Autor:** Santino Magris
 - **Aceptado por:** _pendiente — requiere un segundo desarrollador (Sprint 0 §1.7.4)_
 - **Complementa:** ADR-013 (integración con MercadoPago, Sprint 0), que no definía comisión ni destino del dinero
+- **Modifica:** el modelo de negocio del Estudio Inicial (ver "Relación con la documentación original")
 - **Relacionado:** ADR-018 (políticas de cancelación, casos 8 y 16), ENG-64 (webhook), ENG-65 (reembolsos), ENG-194 (mis cobros), ENG-202 (cifrado), ENG-204, ENG-205, ENG-209 a ENG-213 (implementación)
 
 ## Contexto y planteo del problema
@@ -29,6 +30,33 @@ definimos el modelo de cobro.**
 Se reutiliza: la preferencia de Checkout Pro, el `external_reference`, el webhook
 con firma e idempotencia, la retención de 15 minutos y el servicio de reembolsos.
 Cambia **con qué token se crea cada cobro** y **qué se guarda de cada pago**.
+
+### Relación con la documentación original
+
+Este ADR **mantiene** lo que la documentación ya prometía:
+
+- **"El profesional recibe el cobro"** (Estudio Inicial, §2.4): con el split el
+  dinero llega directo a la cuenta de MercadoPago del profesional.
+- **Pagos integrados con webhooks, comprobantes y conciliación** (Estudio Inicial):
+  la conciliación por pago (§7 de este ADR) es lo que faltaba para cumplirlo.
+- **"Asociar MercadoPago"** (User Story Map, Sprint 0): es la vinculación OAuth del
+  §3 de este ADR.
+
+Y **modifica** lo siguiente:
+
+- **La comisión de la plataforma es nueva.** El Estudio Inicial planteaba una
+  "monetización directa sin intermediación" y el acceso "sin suscripciones ni
+  costos fijos". Ningún documento original definía una comisión propia de
+  MediConnect: la agregamos a pedido de los evaluadores en la regularidad del
+  16/11/2026. Sigue sin haber suscripción ni costo fijo: el profesional solo paga
+  un porcentaje de lo que efectivamente cobra.
+- **La "comisión por transacción" del ADR-013 es la de MercadoPago** (~6 % + IVA
+  por el medio de pago), no una comisión de la plataforma. Desde este ADR conviven
+  las dos y se muestran por separado (§7).
+
+Redacción propuesta para actualizar el Estudio Inicial: *"el dinero del turno
+llega directo al profesional; la plataforma retiene solo su comisión, sin
+suscripciones ni costos fijos"*.
 
 ## Principios
 
