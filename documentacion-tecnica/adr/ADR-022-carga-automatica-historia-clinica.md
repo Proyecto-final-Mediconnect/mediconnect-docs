@@ -1,10 +1,10 @@
 # ADR-022 — Qué es la "carga automática" de la historia clínica y cómo se hace
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado
 - **Fecha:** 2026-11-24
 - **Issue:** [ENG-219](https://linear.app/summercamp-pasantes/issue/ENG-219) (spike) · Épicas EP-06 (Historia Clínica) y EP-07 (IA Clínica)
 - **Autor:** Santino Magris
-- **Aceptado por:** _pendiente — requiere un segundo desarrollador (Sprint 0 §1.7.4)_
+- **Aceptado por:** _completar antes de mergear: los dos aprobadores del PR de ENG-156 y la fecha_
 - **Relacionado:**
   - ADR-013: FHIR, Sprint 0.
   - ADR-020: IA y cifrado.

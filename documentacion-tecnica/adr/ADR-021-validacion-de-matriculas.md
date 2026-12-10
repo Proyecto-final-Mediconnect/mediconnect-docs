@@ -1,10 +1,10 @@
 # ADR-021 — Validación de la matrícula de los profesionales contra el REFEPS
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado
 - **Fecha:** 2026-11-24
 - **Issue:** [ENG-218](https://linear.app/summercamp-pasantes/issue/ENG-218) (spike) · Épica EP-01 (Identidad y acceso)
 - **Autor:** Santino Magris
-- **Aceptado por:** _pendiente — requiere un segundo desarrollador (Sprint 0 §1.7.4)_
+- **Aceptado por:** _completar antes de mergear: los dos aprobadores del PR de ENG-156 y la fecha_
 - **Relacionado:**
   - ENG-109: procedimiento manual.
   - ENG-192: validación desde el panel.

@@ -1,10 +1,10 @@
 # ADR-018 — Políticas de reprogramación, cancelación y ausencias de turnos pagados
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado
 - **Fecha:** 2026-11-17
 - **Issue:** [ENG-200](https://linear.app/summercamp-pasantes/issue/ENG-200) · Épica EP-03 (Agenda y Turnos)
 - **Autor:** Santino Magris
-- **Aceptado por:** _pendiente — requiere un segundo desarrollador (Sprint 0 §1.7.4)_
+- **Aceptado por:** _completar antes de mergear: los dos aprobadores del PR de ENG-156 y la fecha_
 - **Relacionado:** ENG-65 (cancelar con reembolso), ENG-66 y ENG-179 (reprogramar), ENG-189 (cierre del turno), ENG-201 (modelo de cobro), ENG-203 a ENG-208 (implementación)
 
 ## Contexto y planteo del problema

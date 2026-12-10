@@ -1,10 +1,10 @@
 # ADR-020 — Arquitectura segura para la IA clínica y el cifrado de datos sensibles
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado
 - **Fecha:** 2026-11-21
 - **Issue:** [ENG-202](https://linear.app/summercamp-pasantes/issue/ENG-202) · Épicas EP-06 (Historia Clínica) y EP-07 (IA Clínica)
 - **Autor:** Santino Magris
-- **Aceptado por:** _pendiente — requiere un segundo desarrollador (Sprint 0 §1.7.4)_
+- **Aceptado por:** _completar antes de mergear: los dos aprobadores del PR de ENG-156 y la fecha_
 - **Relacionado:** ENG-62, ENG-77, ENG-78, ENG-79, ENG-125, ENG-153 (pipeline de IA), ENG-108 (backups), ENG-167 (seguridad frente al Sprint 0), ENG-214 a ENG-217 (implementación), ADR-019 (tokens de MercadoPago)
 
 ## Contexto y planteo del problema

@@ -1,10 +1,10 @@
 # ADR-019 — Modelo de cobro: split de MercadoPago, comisión de la plataforma y conciliación
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado
 - **Fecha:** 2026-11-18
 - **Issue:** [ENG-201](https://linear.app/summercamp-pasantes/issue/ENG-201) · Épica EP-04 (Pagos)
 - **Autor:** Santino Magris
-- **Aceptado por:** _pendiente — requiere un segundo desarrollador (Sprint 0 §1.7.4)_
+- **Aceptado por:** _completar antes de mergear: los dos aprobadores del PR de ENG-156 y la fecha_
 - **Complementa:** ADR-013 (integración con MercadoPago, Sprint 0), que no definía comisión ni destino del dinero
 - **Relacionado:** ADR-018 (políticas de cancelación, casos 8 y 16), ENG-64 (webhook), ENG-65 (reembolsos), ENG-194 (mis cobros), ENG-202 (cifrado), ENG-204, ENG-205, ENG-209 a ENG-213 (implementación)
 
