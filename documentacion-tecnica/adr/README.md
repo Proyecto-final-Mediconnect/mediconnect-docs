@@ -21,7 +21,7 @@ migran, el orden natural es hacerlo de a uno, cuando alguno haya que tocar.
 ## Convenciones
 
 - Un archivo por decisión: `ADR-NNN-<tema-en-kebab-case>.md`.
-- La numeración continúa la del Sprint 0; el próximo libre es el **ADR-022**.
+- La numeración continúa la del Sprint 0; el próximo libre es el **ADR-029**.
 - **Estados:** `Propuesto` · `Aceptado` · `Rechazado` · `Reemplazado por ADR-NNN`.
   Un ADR nace `Propuesto` y pasa a `Aceptado` cuando se aprueba el PR.
 - Sprint 0 §1.7.4: **las decisiones de arquitectura las toman dos
@@ -40,3 +40,20 @@ migran, el orden natural es hacerlo de a uno, cuando alguno haya que tocar.
 | [019](ADR-019-modelo-de-cobro.md) | Modelo de cobro: split de MercadoPago, comisión y conciliación | Propuesto |
 | [020](ADR-020-arquitectura-ia-cifrado.md) | Arquitectura segura para la IA clínica y el cifrado de datos sensibles | Propuesto |
 | [021](ADR-021-validacion-de-matriculas.md) | Validación de la matrícula de los profesionales contra el REFEPS | Propuesto |
+| [022](ADR-022-carga-automatica-historia-clinica.md) | Carga automática de datos en la historia clínica | Propuesto |
+| [023](ADR-023-append-only-por-trigger.md) | Inmutabilidad append-only por trigger en la base | Propuesto |
+| [024](ADR-024-ancla-externa-de-las-cadenas.md) | Ancla externa semanal del hash de cabeza | Propuesto |
+| [025](ADR-025-sesion-mobile-con-tokens-en-el-body.md) | Sesión mobile con tokens en el body; la web sigue con cookies | Propuesto |
+| [026](ADR-026-consentimiento-legal-versionado.md) | Consentimiento legal versionado y append-only | Propuesto |
+| [027](ADR-027-emails-transaccionales-con-resend.md) | Emails transaccionales con Resend | Propuesto |
+| [028](ADR-028-codigo-medipass.md) | Formato y uso del código MediPass | Propuesto |
+
+## ADR del Sprint 0 ampliados o reemplazados
+
+El documento del Sprint 0 es un entregable cerrado: la relación se registra acá.
+
+| Sprint 0 | Qué cambia | ADR |
+| --- | --- | --- |
+| ADR-007 | Sesión mobile y consentimiento como condición de acceso | 025, 026 |
+| ADR-014 | Append-only por trigger en lugar de RLS, y ancla externa | 023, 024 |
+| Glosario §6.1 | Definición del código MediPass (reemplazada) | 028 |
