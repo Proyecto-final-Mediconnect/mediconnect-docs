@@ -55,14 +55,17 @@ acá no se exigen checks, porque el repo no tiene CI:
 | Sin borrado | Eliminar la rama `main`. |
 | Sin force push | Reescribir el historial de `main`. |
 
-**Bypass:** desde el 21/11/2026 los administradores del repo pueden mergear un PR sin
-cumplir el ruleset (`bypass_actors`: rol Admin, modo `pull_request`). Lo mismo vale para
-backend, web y mobile. No permite pushear directo a `main`.
+**Bypass:** desde el 21/11/2026 los administradores del repo pueden mergear un PR a
+`main` sin cumplir el ruleset (`bypass_actors`: rol Admin, modo `pull_request`). Lo mismo
+vale para el ruleset de `main` de backend, web y mobile. No permite pushear directo a
+`main`. El ruleset `release/*` de los repos de código **no tiene bypass para nadie**:
+toda actualización de una rama `release/*` entra por PR, con su aprobación y sus checks.
 
 ### Qué pasa con un PR después de aprobado (ENG-128)
 
-Decisión del equipo, 10/12/2026: **las dos opciones quedan en `false` en los cuatro
-repos**, en `main` y en `release/*`.
+Decisión del equipo, 10/12/2026: **las dos opciones quedan en `false`** en el ruleset
+de `main` de los cuatro repos y en el de `release/*` de backend, web y mobile (docs no
+tiene ruleset `release/*`, y como no exige checks, la segunda opción no aplica).
 
 | Regla | Valor | Qué implica |
 | --- | --- | --- |
@@ -89,8 +92,10 @@ dos protecciones cuestan más de lo que cuidan:
 
 **Diferencia conocida:** el ruleset `release/*` de backend tiene
 `require_last_push_approval: true` (el último push lo tiene que aprobar alguien distinto
-de quien lo hizo). No se iguala porque ya no se trabaja contra ramas `release/*`: los PRs
-van a `main`.
+de quien lo hizo). El trabajo diario va a `main`, pero las ramas `release/*` se siguen
+actualizando al cerrar cada versión, con un PR de `main` a `release/X.Y.Z` (por ejemplo,
+`release/2.0.0` en ENG-148). En backend, ese PR lo tiene que aprobar alguien distinto de
+quien hizo el último push. Por ahora no se iguala en web y mobile.
 
 Si el ritmo de reviews mejora, activar `strict_required_status_checks_policy` es el
 primer paso razonable: lo resuelve el CI y no depende de nadie.
