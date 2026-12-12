@@ -18,7 +18,9 @@ guardarlos ahí la app tiene que recibir los tokens.
 
 Rutas aparte, `POST /auth/mobile/login` y `POST /auth/mobile/refresh`, que
 devuelven los tokens en el body y no leen ni escriben cookies. La app los manda
-como `Authorization: Bearer`.
+como `Authorization: Bearer`. Con verificación en dos pasos (ENG-88), el login
+no entrega el refresh token, solo un `mfaToken`; la sesión la devuelve
+`POST /auth/mobile/mfa/verify`.
 
 ## Alternativas consideradas
 

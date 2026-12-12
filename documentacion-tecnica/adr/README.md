@@ -58,5 +58,6 @@ o a una definición del Sprint 0, la relación queda en esta tabla y en el ADR n
 | --- | --- | --- |
 | ADR-003 (Framework mobile, §3.3.3) | Reemplazado parcialmente: solo la distribución. La app no se publica en App Store ni en Google Play, se distribuye como build interno de EAS. La elección de React Native + Expo sigue vigente; se leen juntos. | [017](ADR-017-recorte-alcance-mobile.md) |
 | ADR-007 | Sesión mobile y consentimiento como condición de acceso | [025](ADR-025-sesion-mobile-con-tokens-en-el-body.md), [026](ADR-026-consentimiento-legal-versionado.md) |
+| ADR-013 (Pasarela de pagos, §3.3.13) | Ampliado: se mantiene MercadoPago como pasarela; se suman el split con el profesional, la comisión de la plataforma y la conciliación. | [019](ADR-019-modelo-de-cobro.md) |
 | ADR-014 | Append-only por trigger en lugar de RLS, y ancla externa | [023](ADR-023-append-only-por-trigger.md), [024](ADR-024-ancla-externa-de-las-cadenas.md) |
 | Glosario §6.1 | Definición del código MediPass (reemplazada) | [028](ADR-028-codigo-medipass.md) |

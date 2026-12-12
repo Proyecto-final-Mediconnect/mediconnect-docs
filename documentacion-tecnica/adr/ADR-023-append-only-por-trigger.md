@@ -2,7 +2,7 @@
 
 - **Estado:** Propuesto
 - **Fecha:** 2026-08-26 (decisión tomada al implementarse; registrada el 2026-12-10)
-- **Issue:** ENG-57, ENG-126, ENG-87 · registro: [ENG-157](https://linear.app/summercamp-pasantes/issue/ENG-157)
+- **Issue:** ENG-57, ENG-126, ENG-87, ENG-164 · registro: [ENG-157](https://linear.app/summercamp-pasantes/issue/ENG-157)
 - **Autor:** Juan Cruz García Amadey
 - **Aceptado por:** _pendiente — requiere un segundo desarrollador (Sprint 0 §1.7.4)_
 - **Relación con otros ADR:** complementa y corrige en parte el ADR-014 (Sprint 0): el append-only no se logra con RLS sino con triggers.
@@ -18,7 +18,9 @@ después de que ocurrió.
 
 Las tablas que son registro legal rechazan `UPDATE`, `DELETE` y `TRUNCATE` con
 triggers que lanzan `42501`: `clinical_record_entries`, `audit_logs`,
-`medipass_access_logs` y, después, `legal_acceptances` (ADR-026). Las funciones
+`medipass_access_logs` y, después, `legal_acceptances` (ADR-026) y
+`patient_documents` (ENG-164). La única excepción es retirar un documento del
+paciente: un `UPDATE` que solo completa `withdrawn_at`, una vez. Las funciones
 son `security definer` con `search_path` fijo. En `audit_logs` y
 `medipass_access_logs` los triggers van además `ENABLE ALWAYS`.
 
@@ -32,11 +34,15 @@ son `security definer` con `search_path` fijo. En `audit_logs` y
 
 **Positivas**
 
-- Un bug, un script o un `truncate ... cascade` no pueden borrar la historia
-  clínica ni el registro de accesos.
+- Un bug o un `truncate ... cascade` no pueden borrar la historia clínica ni el
+  registro de accesos.
 
 **Negativas**
 
+- En `clinical_record_entries`, `legal_acceptances` y `patient_documents` los
+  triggers no son `ENABLE ALWAYS`: un script con
+  `session_replication_role = replica` los saltea. En `audit_logs` y
+  `medipass_access_logs`, no.
 - No frena a quien tenga las credenciales del dueño: puede deshabilitar o borrar
   el trigger. Contra eso están el rol sin privilegios de dueño (ENG-138) y el
   ancla externa (ADR-024).

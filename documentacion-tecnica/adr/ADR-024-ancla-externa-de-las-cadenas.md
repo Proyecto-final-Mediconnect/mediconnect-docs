@@ -17,8 +17,10 @@ puede cambiar la historia clínica y el snapshot a la vez.
 
 Cada corrida semanal sana calcula una sola raíz SHA-256 sobre las cabezas de
 todas las cadenas, ordenadas por `patient_id`, y la publica en Slack y en el
-resumen de GitHub Actions. Se guarda también en `integrity_checks.details` para
-comparar la corrida siguiente; esa copia no es el ancla.
+resumen de GitHub Actions, junto con la cantidad de pacientes y de entradas. Se
+guarda también en `integrity_checks.details`, dentro de la base: la corrida
+siguiente compara contra esa copia, que no es el ancla. Ningún proceso lee lo
+publicado en Slack ni en Actions: contrastarlo es manual.
 
 Alerta si la raíz cambia sin que suba el total de entradas. No se ancla una
 corrida con inconsistencias.
@@ -34,11 +36,17 @@ corrida con inconsistencias.
 
 **Positivas**
 
-- Para ocultar una alteración hace falta acceso a Supabase, a Slack y al
-  historial de Actions.
-- La ventana de detección queda acotada a una semana.
+- Queda una copia de la raíz fuera de la base, contra la que se puede comparar a
+  mano.
+- La alerta automática detecta una reescritura que no toque la copia guardada en
+  `integrity_checks`.
 
 **Negativas**
 
+- Quien pueda escribir en Supabase puede reescribir una cadena, su snapshot y la
+  fila de `integrity_checks`, y la corrida da `OK`. La copia externa permite
+  detectarlo solo comparando a mano, y solo entre semanas sin entradas nuevas:
+  si las hubo, la raíz cambia legítimamente y, como se publica solo la raíz, no
+  se puede distinguir.
 - Ancla débil: un administrador de Slack puede borrar mensajes, y Slack gratuito
   y los logs de Actions retienen 90 días.
