@@ -100,12 +100,16 @@ quien hizo el último push. Por ahora no se iguala en web y mobile.
 Si el ritmo de reviews mejora, activar `strict_required_status_checks_policy` es el
 primer paso razonable: lo resuelve el CI y no depende de nadie.
 
-Para comparar esta descripción contra lo que hay cargado en GitHub (cambiando el repo):
+Para comparar esta descripción contra lo que hay cargado en GitHub (cambiando el repo),
+primero se listan los rulesets y después se pide cada uno por su `id`:
 
 ```sh
-gh api repos/Proyecto-final-Mediconnect/mediconnect-docs/rules/branches/main
-gh api repos/Proyecto-final-Mediconnect/mediconnect-backend/rules/branches/main
+gh api repos/Proyecto-final-Mediconnect/mediconnect-backend/rulesets
+gh api repos/Proyecto-final-Mediconnect/mediconnect-backend/rulesets/<id>
 ```
+
+El detalle de cada ruleset trae las reglas con sus parámetros. `bypass_actors` solo lo
+devuelve GitHub a quien administra el repo.
 
 ### Los ADR llevan dos aprobaciones
 
