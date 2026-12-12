@@ -6,7 +6,7 @@
 - **Autor:** Santino Magris
 - **Aceptado por:** _completar antes de mergear: los dos aprobadores del PR de ENG-156 y la fecha_
 - **Relacionado:**
-  - ADR-013: FHIR, Sprint 0.
+  - ADR-015: estándares de interoperabilidad médica (HL7 FHIR), Sprint 0.
   - ADR-020: IA y cifrado.
   - ENG-164: documentos del paciente.
   - ENG-214: IA de la consulta.

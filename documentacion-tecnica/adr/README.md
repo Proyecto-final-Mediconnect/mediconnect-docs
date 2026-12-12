@@ -51,3 +51,4 @@ o a una definición del Sprint 0, la relación queda en esta tabla y en el ADR n
 | Sprint 0 | Qué cambia | ADR |
 | --- | --- | --- |
 | ADR-003 (Framework mobile, §3.3.3) | Reemplazado parcialmente: solo la distribución. La app no se publica en App Store ni en Google Play, se distribuye como build interno de EAS. La elección de React Native + Expo sigue vigente; se leen juntos. | [017](ADR-017-recorte-alcance-mobile.md) |
+| ADR-013 (Pasarela de pagos, §3.3.13) | Ampliado: se mantiene MercadoPago como pasarela; se suman el split con el profesional, la comisión de la plataforma y la conciliación. | [019](ADR-019-modelo-de-cobro.md) |
