@@ -257,10 +257,23 @@ Hallazgos que afectan la implementación:
   Marketplace de prueba muestran la comisión ni su devolución. En sandbox no se puede
   confirmar el punto 4: queda preguntado a soporte y, si no responden, se confirma con
   un cobro real de monto mínimo entre cuentas del equipo.
-- **Checkout Pro o Checkout API:** el punto 1 se mantiene con Checkout Pro mientras se
-  espera a soporte. Si no se resuelve, la alternativa probada es Checkout API con
-  `application_fee` (ver "Embeber el pago en la app" en las alternativas), lo que
-  cambia ENG-210 y suma el formulario de tarjeta en web y mobile.
+- **Checkout Pro o Checkout API:** al cierre de la prueba en sandbox quedaba abierto.
+  Lo resolvió la prueba en producción de abajo: se mantiene Checkout Pro (punto 1).
+
+### Prueba piloto en producción (09/12, ENG-238)
+
+Con plata real, la app de MediConnect y una sola profesional en el piloto
+(`PAYMENTS_SPLIT_PILOT_PROFESSIONALS`), con `PAYMENTS_SPLIT_ENABLED` apagado.
+
+| Paso | Resultado |
+| --- | --- |
+| Vinculación (OAuth) | La profesional vinculó su cuenta en modo producción. |
+| Cobro con Checkout Pro y `marketplace_fee` | **Funciona.** Turno de $100 (operación `194341147342`): cargo de MercadoPago $4,30, comisión de la plataforma $5 y neto de la profesional $90,70. El paciente no paga recargo. |
+| Reembolso parcial del 30 % ($30) | Procesado al primer intento (refund `3646358035`), sin generar deuda. MercadoPago devuelve en proporción la comisión ($1,50) y su cargo ($1,29): quedan $63,49 para la profesional y $3,50 para MediConnect. |
+
+Con esto queda confirmado el punto 4: en un reembolso, la comisión de la plataforma
+se devuelve en proporción. El rechazo de Checkout Pro con `marketplace_fee` es del
+entorno de prueba y no de producción. La API de Orders no se probó.
 
 ## Alternativas consideradas
 
