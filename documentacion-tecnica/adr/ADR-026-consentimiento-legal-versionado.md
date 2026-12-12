@@ -37,5 +37,7 @@ consentimiento expreso e informado, y hay que poder probarlo.
 **Negativas**
 
 - Una cuenta con aceptación no se borra: se anonimiza y la fila se conserva.
-- Cambiar los textos obliga a subir la versión en backend y web a la vez.
+- Cambiar los textos obliga a subir la versión en backend, web y mobile (con un
+  build nuevo de la app): el backend exige la versión vigente, así que un build
+  viejo no puede registrar pacientes ni reaceptar.
 - Mientras el flag esté apagado, el consentimiento se registra pero no se exige.
