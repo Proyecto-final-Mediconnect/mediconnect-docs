@@ -42,12 +42,12 @@ migran, el orden natural es hacerlo de a uno, cuando alguno haya que tocar.
 | [021](ADR-021-validacion-de-matriculas.md) | Validación de la matrícula de los profesionales contra el REFEPS | Aceptado |
 | [022](ADR-022-carga-automatica-historia-clinica.md) | Carga automática de la historia clínica: el resumen IPS como documento del paciente | Aceptado |
 
-## ADR del Sprint 0 reemplazados
+## ADR del Sprint 0 ampliados o reemplazados
 
 El documento del Sprint 0 es un entregable cerrado (Instancia 2) y no se edita.
-Cuando un ADR versionado acá reemplaza a uno de los ADR-001 a ADR-015, el
-registro queda en esta tabla y en el ADR nuevo.
+Cuando un ADR versionado acá amplía o reemplaza a uno de los ADR-001 a ADR-015,
+o a una definición del Sprint 0, la relación queda en esta tabla y en el ADR nuevo.
 
-| ADR del Sprint 0 | Estado | Qué cambia |
+| Sprint 0 | Qué cambia | ADR |
 | --- | --- | --- |
-| ADR-003 (Framework mobile, §3.3.3) | Reemplazado parcialmente por [ADR-017](ADR-017-recorte-alcance-mobile.md) | Solo la distribución: la app no se publica en App Store ni en Google Play, se distribuye como build interno de EAS. La elección de React Native + Expo sigue vigente. Se leen juntos. |
+| ADR-003 (Framework mobile, §3.3.3) | Reemplazado parcialmente: solo la distribución. La app no se publica en App Store ni en Google Play, se distribuye como build interno de EAS. La elección de React Native + Expo sigue vigente; se leen juntos. | [017](ADR-017-recorte-alcance-mobile.md) |
