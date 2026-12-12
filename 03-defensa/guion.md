@@ -11,13 +11,14 @@ Reemplaza al material del 07/09.
 - [ ] APK del perfil `preview` descargado y probado antes (ADR-017). No depender del link de EAS.
 - [ ] Despertar el backend de Render unos minutos antes (el plan gratuito tiene arranque en frío).
 - [ ] Una corrida del job de integridad hecha, para mostrar su resumen en GitHub Actions y el ancla en Slack.
+- [ ] **Confirmar el entorno del pago.** Desde el 09/12 producción cobra plata real con MercadoPago. La demo usa credenciales de prueba (cuentas y tarjetas de prueba de MercadoPago); si se graba sobre producción, acordar antes contra qué entorno y con qué credenciales, y no pagar con una tarjeta real.
 
 ## 2. Guion del video (sobre la aplicación desplegada)
 
 | # | Quién ve | Acción en pantalla | Qué se dice |
 |---|---|---|---|
 | 1 | — | Portada y landing | "MediConnect: el consultorio del profesional independiente, y el paciente dueño de su información." |
-| 2 | Paciente (web) | Buscar un profesional, reservar y pagar en sandbox | "Reserva y pago en un solo recorrido." |
+| 2 | Paciente (web) | Buscar un profesional, reservar y pagar con credenciales de prueba (ver §1) | "Reserva y pago en un solo recorrido." |
 | 3 | Paciente (app) | Ver el mismo turno en el celular | "La app es del rol paciente." |
 | 4 | Profesional | Abrir la consulta y entrar a la videoconsulta | "La sala se abre solo para este turno." |
 | 5 | Profesional | **Diferencial 1:** cargar una entrada en la historia clínica | "Una vez guardada, no se edita ni se borra." |
@@ -29,7 +30,7 @@ Reemplaza al material del 07/09.
 | 11 | Paciente (app) | Ver el acceso en curso y revocarlo | "El paciente ve quién entró y lo corta." |
 | 12 | Segundo celular | La ficha se cierra (hasta 60 segundos) | Dejar la espera editada, y decir el límite. |
 
-El resumen con IA **no** entra en el video mientras la captura de audio (ENG-125) no esté terminada.
+El resumen con IA **no** entra en el video: la transcripción y el resumen no están mergeados en `main`. En la exposición se presentan como diseño (ADR-020 y ADR-029). Si el día de la grabación ya están en `main`, se muestra solo lo que esté ahí.
 
 ## 3. Exposición
 
@@ -37,11 +38,13 @@ El resumen con IA **no** entra en el video mientras la captura de audio (ENG-125
 |---|---|---|---|
 | 1 | Felipe Becerra | Problema, usuarios y alcance | 3 |
 | 2 | Santino Magris | Arquitectura, seguridad y despliegue | 4 |
-| 3 | Valentino Sangenis | Historia clínica inalterable e IA | 4 |
-| 4 | Ignacio Patriarca | Turnos y pagos con split | 3 |
+| 3 | Valentino Sangenis | Historia clínica inalterable, y la IA como diseño (ADR-020 y ADR-029, no mergeada) | 4 |
+| 4 | Ignacio Patriarca | Turnos y pagos; el split de MercadoPago es un piloto con una sola profesional | 3 |
 | 5 | Juan Cruz García Amadey | MediPass, mobile, proceso y cierre | 4 |
 
 El reparto y los tiempos hay que ajustarlos al tiempo que asigne la cátedra y ensayar los relevos.
+
+Sobre el split: si la cuenta de la demo no es la profesional del piloto, en la demo el pago no se divide. Decirlo así y no mostrarlo como algo activo para todos.
 
 ### Métricas
 
@@ -62,7 +65,7 @@ Publicar son cuentas pagas, fichas y revisiones que no dependen del equipo. La d
 La herramienta está elegida y la tarea escrita (ENG-120), pero quedó en el backlog por capacidad. El testing mobile es manual en emulador, con checklist (ENG-121).
 
 **¿Qué pasa si alguien modifica la base por fuera de la aplicación?**
-Tres capas: triggers que rechazan `UPDATE`, `DELETE` y `TRUNCATE`; la cadena de hash, que delata una alteración; y el ancla semanal fuera de la base. El límite: el dueño de las tablas puede apagar un trigger. Por eso el backend pasa a un rol que no es dueño (ENG-138; **confirmar que esté aplicado en producción antes de decirlo**). El ancla externa es débil: retiene 90 días.
+Tres capas: triggers que rechazan `UPDATE`, `DELETE` y `TRUNCATE`; la cadena de hash, que delata una alteración; y el ancla semanal fuera de la base. El límite: el dueño de las tablas puede apagar un trigger, y hoy el backend conecta como `postgres`, así que tampoco lo frena RLS. Pasar el backend a un rol que no sea dueño ni saltee RLS está **pendiente** (ENG-138); decirlo como trabajo pendiente, no como hecho. El ancla externa es débil: retiene 90 días.
 
 **¿Cómo se atiende un pedido de borrado con tablas append-only?**
 `DELETE /me` da de baja y anonimiza todo lo que la ley no obliga a conservar. La historia clínica se guarda 10 años (Ley 26.529, art. 18) y la constancia de consentimiento también se conserva.
