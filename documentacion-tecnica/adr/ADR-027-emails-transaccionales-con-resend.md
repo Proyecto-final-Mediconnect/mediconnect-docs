@@ -19,6 +19,11 @@ Resend, por su API HTTP con `fetch` y sin SDK. Cada envío lleva
 `(appointment_id, type, channel)`. Sin `RESEND_API_KEY` o `EMAIL_FROM` el
 servicio queda apagado.
 
+> **Estado en producción (diciembre 2026):** hoy el servicio está **apagado** en
+> producción: faltan las variables y un dominio verificado en Resend, así que no
+> sale ningún mail (ni la confirmación, ni los recordatorios de 24 h y 1 h, ni el
+> pedido de reseña). Se sigue en [ENG-262](https://linear.app/summercamp-pasantes/issue/ENG-262).
+
 ## Alternativas consideradas
 
 - **SDK de Resend.** Se descartó: es un solo endpoint y evita una dependencia.
