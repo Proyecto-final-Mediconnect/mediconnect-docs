@@ -40,7 +40,7 @@ migran, el orden natural es hacerlo de a uno, cuando alguno haya que tocar.
 | [019](ADR-019-modelo-de-cobro.md) | Modelo de cobro: split de MercadoPago, comisión y conciliación | Propuesto |
 | [020](ADR-020-arquitectura-ia-cifrado.md) | Arquitectura segura para la IA clínica y el cifrado de datos sensibles | Propuesto |
 | [021](ADR-021-validacion-de-matriculas.md) | Validación de la matrícula de los profesionales contra el REFEPS | Propuesto |
-| [022](ADR-022-carga-automatica-historia-clinica.md) | Carga automática de datos en la historia clínica | Propuesto |
+| [022](ADR-022-carga-automatica-historia-clinica.md) | Carga automática de la historia clínica: el resumen IPS como documento del paciente | Propuesto |
 | [023](ADR-023-append-only-por-trigger.md) | Inmutabilidad append-only por trigger en la base | Propuesto |
 | [024](ADR-024-ancla-externa-de-las-cadenas.md) | Ancla externa semanal del hash de cabeza | Propuesto |
 | [025](ADR-025-sesion-mobile-con-tokens-en-el-body.md) | Sesión mobile con tokens en el body; la web sigue con cookies | Propuesto |
@@ -51,10 +51,13 @@ migran, el orden natural es hacerlo de a uno, cuando alguno haya que tocar.
 
 ## ADR del Sprint 0 ampliados o reemplazados
 
-El documento del Sprint 0 es un entregable cerrado: la relación se registra acá.
+El documento del Sprint 0 es un entregable cerrado (Instancia 2) y no se edita.
+Cuando un ADR versionado acá amplía o reemplaza a uno de los ADR-001 a ADR-015,
+o a una definición del Sprint 0, la relación queda en esta tabla y en el ADR nuevo.
 
 | Sprint 0 | Qué cambia | ADR |
 | --- | --- | --- |
-| ADR-007 | Sesión mobile y consentimiento como condición de acceso | 025, 026 |
-| ADR-014 | Append-only por trigger en lugar de RLS, y ancla externa | 023, 024 |
-| Glosario §6.1 | Definición del código MediPass (reemplazada) | 028 |
+| ADR-003 (Framework mobile, §3.3.3) | Reemplazado parcialmente: solo la distribución. La app no se publica en App Store ni en Google Play, se distribuye como build interno de EAS. La elección de React Native + Expo sigue vigente; se leen juntos. | [017](ADR-017-recorte-alcance-mobile.md) |
+| ADR-007 | Sesión mobile y consentimiento como condición de acceso | [025](ADR-025-sesion-mobile-con-tokens-en-el-body.md), [026](ADR-026-consentimiento-legal-versionado.md) |
+| ADR-014 | Append-only por trigger en lugar de RLS, y ancla externa | [023](ADR-023-append-only-por-trigger.md), [024](ADR-024-ancla-externa-de-las-cadenas.md) |
+| Glosario §6.1 | Definición del código MediPass (reemplazada) | [028](ADR-028-codigo-medipass.md) |
