@@ -3,9 +3,10 @@
 **Ticket:** [ENG-162](https://linear.app/summercamp-pasantes/issue/ENG-162) · **Estado:** borrador para acordar entre los cinco.
 Reemplaza al material del 07/09.
 
-## 1. Preparación (el día de la grabación)
+## 1. Preparación (antes de cada toma o ensayo)
 
-- [ ] `pnpm db:seed:demo` en `mediconnect-backend` **ese mismo día**: los datos son relativos a `now()`.
+- [ ] `pnpm db:seed:demo` en `mediconnect-backend` **justo antes de cada toma o ensayo**: los datos son relativos a `now()`. El turno de la videoconsulta del paso 4 es el sembrado para 4 minutos después de correrlo (no el que se reserva en el paso 2), y su sala cierra unos 49 minutos después de la corrida.
+- [ ] El seed pide `DEMO_SEED_PASSWORD`, `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY`, y tiene que apuntar a la misma base que usa la app que se graba. Está pensado para la base de desarrollo: en producción dejaría profesionales, turnos y pagos ficticios, así que hay que acordarlo antes.
 - [ ] Probar el ingreso con `pro.demo@mediconnect.test` y `paciente.demo@mediconnect.test`, y preparar una cuenta administradora. El consultante del MediPass no necesita cuenta.
 - [ ] Dos celulares reales: uno muestra el QR y el otro lo escanea.
 - [ ] APK del perfil `preview` descargado y probado antes (ADR-017). No depender del link de EAS.
@@ -20,7 +21,7 @@ Reemplaza al material del 07/09.
 | 1 | — | Portada y landing | "MediConnect: el consultorio del profesional independiente, y el paciente dueño de su información." |
 | 2 | Paciente (web) | Buscar un profesional, reservar y pagar con credenciales de prueba (ver §1) | "Reserva y pago en un solo recorrido." |
 | 3 | Paciente (app) | Ver el mismo turno en el celular | "La app es del rol paciente." |
-| 4 | Profesional | Abrir la consulta y entrar a la videoconsulta | "La sala se abre solo para este turno." |
+| 4 | Profesional | Abrir el turno sembrado (ver §1) y entrar a la videoconsulta | "La sala se abre solo para este turno." |
 | 5 | Profesional | **Diferencial 1:** cargar una entrada en la historia clínica | "Una vez guardada, no se edita ni se borra." |
 | 6 | Editor SQL | `update` sobre esa entrada: el trigger responde `42501` | "No lo impide la pantalla: lo impide la base." |
 | 7 | Profesional | Cargar una corrección que apunta a la original | "Se corrige agregando, y quedan las dos." |
@@ -50,7 +51,7 @@ Sobre el split: si la cuenta de la demo no es la profesional del piloto, en la d
 
 | Métrica | Valor | Fuente |
 |---|---|---|
-| Issues en Linear | 177 terminadas de 222 (22 en revisión, 3 en curso, 17 pendientes) | Linear, 10/12/2026 |
+| Issues en Linear | 177 terminadas de 222 (22 en revisión, 3 en curso, 17 pendientes y 3 canceladas o duplicadas) | Linear, 10/12/2026 |
 | Velocity promedio de sprints cerrados | 26,6 SP | informes de sprint, foto del 03/11 |
 | Avance sobre 316 SP estimados | 89 % | informes de sprint, foto del 03/11 |
 
@@ -65,7 +66,7 @@ Publicar son cuentas pagas, fichas y revisiones que no dependen del equipo. La d
 La herramienta está elegida y la tarea escrita (ENG-120), pero quedó en el backlog por capacidad. El testing mobile es manual en emulador, con checklist (ENG-121).
 
 **¿Qué pasa si alguien modifica la base por fuera de la aplicación?**
-Tres capas: triggers que rechazan `UPDATE`, `DELETE` y `TRUNCATE`; la cadena de hash, que delata una alteración; y el ancla semanal fuera de la base. El límite: el dueño de las tablas puede apagar un trigger, y hoy el backend conecta como `postgres`, así que tampoco lo frena RLS. Pasar el backend a un rol que no sea dueño ni saltee RLS está **pendiente** (ENG-138); decirlo como trabajo pendiente, no como hecho. El ancla externa es débil: retiene 90 días.
+Tres capas: triggers que rechazan `UPDATE`, `DELETE` y `TRUNCATE`; la cadena de hash, que delata una alteración; y el ancla semanal fuera de la base. El límite: el dueño de las tablas puede apagar un trigger, y hoy el backend conecta como `postgres`, así que tampoco lo frena RLS. Pasar el backend a un rol que no sea dueño ni saltee RLS está **pendiente** (ENG-138); decirlo como trabajo pendiente, no como hecho. El ancla externa es débil: se compara a mano, solo sirve entre semanas sin entradas nuevas y retiene 90 días.
 
 **¿Cómo se atiende un pedido de borrado con tablas append-only?**
 `DELETE /me` da de baja y anonimiza todo lo que la ley no obliga a conservar. La historia clínica se guarda 10 años (Ley 26.529, art. 18) y la constancia de consentimiento también se conserva.
