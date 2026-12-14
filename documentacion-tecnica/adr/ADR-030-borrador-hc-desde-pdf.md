@@ -30,7 +30,9 @@ estudio en PDF:
 
 1. El paciente sube el PDF como hasta ahora. Al subir no se procesa nada.
 2. Un profesional con permiso de lectura de la historia clínica del paciente toca
-   "Armar borrador con IA".
+   "Armar borrador con IA". Solo se puede si el paciente dio su consentimiento para
+   este uso (ver "Consentimiento del paciente"); si no, el backend responde 403 y la
+   web le dice al profesional que se lo pida.
 3. Un proceso en segundo plano (GitHub Actions, como los resúmenes de consulta: el
    modelo de entidades no entra en Render) extrae el texto. Si no hay texto (estudio
    escaneado) responde "No se pudo leer este estudio". No hay OCR.
@@ -51,6 +53,33 @@ estudio en PDF:
     marcada "extraído del documento X con IA, revisado por Y". **La IA nunca escribe
     la historia clínica sola.**
 
+### Consentimiento del paciente
+
+Los datos de salud son sensibles (Ley 25.326, arts. 2 y 7) y se transfieren a
+Estados Unidos (Anthropic), un país sin nivel adecuado de protección (art. 12): hace
+falta el consentimiento expreso e informado del paciente, aparte del consentimiento
+general de los textos legales.
+
+- **Modelo:** el mismo que el consentimiento de grabación de ADR-020 / ENG-125
+  (`src/video/recording-consent.ts`). Cada decisión es una fila nueva en
+  `audit_logs` (append-only; `AI_STUDY_CONSENT_GRANTED` / `AI_STUDY_CONSENT_DECLINED`,
+  `resource_id` = el paciente, `metadata.version`) y vale la última. Si el texto
+  cambia se sube `STUDY_CONSENT_VERSION` y lo aceptado antes vuelve a quedar
+  pendiente. No agrega tablas ni columnas.
+- **Alcance:** uno por paciente, para todos sus PDF (el de grabación es por turno).
+- **Dónde:** en Privacidad (`GET`/`PUT /me/ai-study-consent`), con el texto completo
+  y su versión. Opcional: sin decidir, nadie puede usar IA con sus estudios.
+- **Cuándo se mira:** al pedir el borrador, al confirmar el envío, al reintentar y en
+  el pipeline antes de cada etapa (error `SIN_CONSENTIMIENTO`, no se manda nada).
+- **Retirarlo** se puede siempre, también con la función apagada, y descarta en el
+  momento los borradores sin firmar de ese paciente (de todos los profesionales),
+  con su contenido. Lo ya firmado queda en la historia clínica (Ley 26.529).
+- **Textos legales:** `/legales` suma una sección propia (versión 2026-12-14).
+
+Decisión pendiente del equipo: dar el consentimiento **por documento al subir el
+PDF** (más granular, pero cambia el formulario de subida en web y mobile) en lugar
+de uno general en Privacidad.
+
 ### Controles
 
 - Al proveedor no va el archivo ni ningún identificador, tampoco los ids de paciente
@@ -60,7 +89,11 @@ estudio en PDF:
 - La purga de datos de IA se extiende a los textos y borradores, descartados y
   abandonados.
 - Un documento retirado, o sin permiso vigente, no se procesa ni se firma.
-- Apagado por defecto con un flag.
+- Apagado por defecto con un flag (`AI_STUDY_DRAFTS_ENABLED`), en el backend y en el
+  pipeline: apagado, ningún endpoint del borrador responde (503), la lista viene vacía
+  y el pipeline no toma estudios de la cola.
+- Sin el consentimiento vigente del paciente no se pide, no se confirma ni se procesa
+  nada.
 - Las pruebas usan PDF ficticios y el CI falla si se escapa un identificador.
 
 ## Por qué cambia respecto de ADR-022
@@ -88,6 +121,8 @@ acepta. En el diseño no se evaluó un modelo local para la extracción.
 | **Mandar el PDF al proveedor** | Lleva identificadores; ADR-020 no lo permite. |
 | **OCR para los escaneados** | Fuera de alcance. |
 | **Crear la entrada sin revisión** | Una entrada necesita un autor que responda por ella. |
+| **Sin consentimiento propio (alcanza el de los textos legales)** | Es una transferencia internacional de datos de salud con una finalidad nueva: el consentimiento tiene que ser específico y se tiene que poder retirar sin cerrar la cuenta. |
+| **Consentimiento por documento, al subir el PDF** | Más granular, pero suma un paso a cada subida en web y mobile. Queda como decisión pendiente del equipo. |
 
 ## Riesgos residuales
 
@@ -95,7 +130,7 @@ acepta. En el diseño no se evaluó un modelo local para la extracción.
 | --- | --- |
 | Un identificador no conocido por el sistema, o no detectado, llega al proveedor externo | Recorte, seudonimización y vista previa con confirmación. No lo elimina. |
 | Reidentificación por combinaciones raras de datos | Solo sale texto seudonimizado. No lo elimina. |
-| Transferencia internacional de datos de salud (Ley 25.326, art. 12) | Seudonimización. El diseño no define un consentimiento del paciente para este uso, que ADR-020 sí exige para la consulta: **queda pendiente antes de encender el flag.** |
+| Transferencia internacional de datos de salud (Ley 25.326, art. 12) | Seudonimización y consentimiento expreso del paciente, aparte y revocable (ver "Consentimiento del paciente"). |
 | El texto del estudio se procesa en GitHub Actions | Igual que los resúmenes de consulta; logs sin contenido. |
 | Un valor presente en el texto pero asignado a otro analito, unidad o rango | La marca no lo detecta: depende de la comparación del profesional con el PDF. |
 
