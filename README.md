@@ -66,17 +66,61 @@ acá no se exigen checks, porque el repo no tiene CI:
 | Sin borrado | Eliminar la rama `main`. |
 | Sin force push | Reescribir el historial de `main`. |
 
-**Nadie tiene bypass**, tampoco los administradores del repo.
+**Bypass:** desde el 21/11/2026 los administradores del repo pueden mergear un PR a
+`main` sin cumplir el ruleset (`bypass_actors`: rol Admin, modo `pull_request`). Lo mismo
+vale para el ruleset de `main` de backend, web y mobile. No permite pushear directo a
+`main`. El ruleset `release/*` de los repos de código **no tiene bypass para nadie**:
+toda actualización de una rama `release/*` entra por PR, con su aprobación y sus checks.
 
-`dismiss_stale_reviews_on_push` y `strict_required_status_checks_policy` están en `false`,
-igual que en backend, web y mobile. Se deciden para los cuatro repos juntos en ENG-128:
-cambiarlos solo acá volvería a abrir la divergencia entre repos que este ruleset cierra.
+### Qué pasa con un PR después de aprobado (ENG-128)
 
-Para comparar esta descripción contra lo que hay cargado en GitHub:
+Decisión del equipo, 10/12/2026: **las dos opciones quedan en `false`** en el ruleset
+de `main` de los cuatro repos y en el de `release/*` de backend, web y mobile (docs no
+tiene ruleset `release/*`, y como no exige checks, la segunda opción no aplica).
+
+| Regla | Valor | Qué implica |
+| --- | --- | --- |
+| `dismiss_stale_reviews_on_push` | `false` | Una aprobación sigue valiendo aunque después se pusheen commits nuevos. |
+| `strict_required_status_checks_policy` | `false` | Se puede mergear con checks que corrieron contra una base anterior. |
+
+**Por qué.** La votación de ENG-128 (14/10) planteaba cuatro opciones y nadie pidió
+cambiar nada. Con el proyecto en su tramo final y las reviews como recurso escaso, las
+dos protecciones cuestan más de lo que cuidan:
+
+- La caducidad obliga a pedir la aprobación de nuevo tras cada push, y con pocos
+  revisores empuja a aprobar sin mirar.
+- La rama al día deja desactualizados a todos los PRs abiertos con cada merge, y cada
+  uno tiene que actualizarse y esperar el CI.
+- La otra mitad del problema ya está resuelta: el CI corre en todo PR y al cambiarle la
+  base, igual en los tres repos de código (ENG-38, mobile#14).
+
+**A cambio, una convención que cumple quien mergea:**
+
+> Antes de mergear, confirmar que todo lo que se pusheó después de la última aprobación
+> fue revisado, y que el CI corrió contra una base reciente si mientras tanto entró a
+> `main` otro PR que toca los mismos archivos. Si no, se pide review de nuevo o se
+> actualiza la rama.
+
+**Diferencia conocida:** el ruleset `release/*` de backend tiene
+`require_last_push_approval: true` (el último push lo tiene que aprobar alguien distinto
+de quien lo hizo). El trabajo diario va a `main`, pero las ramas `release/*` se siguen
+actualizando al cerrar cada versión, con un PR de `main` a `release/X.Y.Z` (por ejemplo,
+`release/2.0.0` en ENG-148). En backend, ese PR lo tiene que aprobar alguien distinto de
+quien hizo el último push. Por ahora no se iguala en web y mobile.
+
+Si el ritmo de reviews mejora, activar `strict_required_status_checks_policy` es el
+primer paso razonable: lo resuelve el CI y no depende de nadie.
+
+Para comparar esta descripción contra lo que hay cargado en GitHub (cambiando el repo),
+primero se listan los rulesets y después se pide cada uno por su `id`:
 
 ```sh
-gh api repos/Proyecto-final-Mediconnect/mediconnect-docs/rules/branches/main
+gh api repos/Proyecto-final-Mediconnect/mediconnect-backend/rulesets
+gh api repos/Proyecto-final-Mediconnect/mediconnect-backend/rulesets/<id>
 ```
+
+El detalle de cada ruleset trae las reglas con sus parámetros. `bypass_actors` solo lo
+devuelve GitHub a quien administra el repo.
 
 ### Los ADR llevan dos aprobaciones
 
