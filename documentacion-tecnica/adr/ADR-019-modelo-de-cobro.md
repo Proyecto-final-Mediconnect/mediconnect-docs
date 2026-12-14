@@ -254,6 +254,55 @@ plataforma:
 
 Si algún paso no funciona en sandbox, este ADR se revisa antes de implementar.
 
+### Resultados (07/12, ENG-238)
+
+Entorno: app de la plataforma creada desde una cuenta de prueba tipo **Marketplace**,
+vendedor y comprador de prueba de Argentina, tarjeta de prueba Visa con titular APRO.
+Script y servidor de la prueba fuera del repo (`poc-eng238`).
+
+| Paso | Resultado |
+| --- | --- |
+| 1. OAuth | Funciona. El token sale `TEST-` solo si el canje pide `test_token=true`; sin eso sale `APP_USR-` aunque el vendedor sea de prueba. |
+| 2. Refresh | Funciona; también respeta `test_token`. |
+| 3-4. Checkout Pro con `marketplace_fee` | **No funciona en sandbox.** La preferencia se crea, pero el checkout rechaza el pago ("No pudimos procesar tu pago") y no se crea ningún pago. La misma preferencia sin `marketplace_fee` se aprueba. Consulta abierta con soporte de MercadoPago. |
+| 3-4. Checkout API (`POST /v1/payments` con Card Payment Brick) y `application_fee` | **Funciona.** Pago de $10.000 con `application_fee` de $1.000: `fee_details` trae `mercadopago_fee` $410 y `application_fee` $1.000, ambos a cargo del vendedor; neto del vendedor $8.590 (sin comisión: $9.590). |
+| 5. Reembolso parcial ($3.000) | Aprobado. El costo de MercadoPago se devuelve en proporción: $123 de $410 (`charges_details`). |
+| 6. Reembolso del resto ($7.000) | Aprobado; el pago queda `refunded` y el costo de MercadoPago se devuelve completo ($287 más). |
+| Webhook | No probado (sin URL pública). |
+
+Hallazgos que afectan la implementación:
+
+- **Credenciales de prueba:** con un token `APP_USR-` de un usuario de prueba, la API
+  de pagos y la de reembolsos responden 401 *Unauthorized use of live credentials*.
+  Para staging hay que canjear y renovar con `test_token=true` y usar la public key
+  `TEST-`.
+- **App de staging:** una app creada desde una cuenta real no puede cobrarle a un
+  vendedor de prueba (el checkout falla). Staging necesita una app propia, creada
+  desde una cuenta de prueba Marketplace; producción usa una app de una cuenta de la
+  plataforma, no la personal de un integrante.
+- **Devolución de la comisión de la plataforma:** el pago reembolsado sigue mostrando
+  `application_fee` $1.000 en `fee_details`, y ni la API ni la actividad de la cuenta
+  Marketplace de prueba muestran la comisión ni su devolución. En sandbox no se puede
+  confirmar el punto 4: queda preguntado a soporte y, si no responden, se confirma con
+  un cobro real de monto mínimo entre cuentas del equipo.
+- **Checkout Pro o Checkout API:** al cierre de la prueba en sandbox quedaba abierto.
+  Lo resolvió la prueba en producción de abajo: se mantiene Checkout Pro (punto 1).
+
+### Prueba piloto en producción (09/12, ENG-238)
+
+Con plata real, la app de MediConnect y una sola profesional en el piloto
+(`PAYMENTS_SPLIT_PILOT_PROFESSIONALS`), con `PAYMENTS_SPLIT_ENABLED` apagado.
+
+| Paso | Resultado |
+| --- | --- |
+| Vinculación (OAuth) | La profesional vinculó su cuenta en modo producción. |
+| Cobro con Checkout Pro y `marketplace_fee` | **Funciona.** Turno de $100 (operación `194341147342`): cargo de MercadoPago $4,30, comisión de la plataforma $5 y neto de la profesional $90,70. El paciente no paga recargo. |
+| Reembolso parcial del 30 % ($30) | Procesado al primer intento (refund `3646358035`), sin generar deuda. MercadoPago devuelve en proporción la comisión ($1,50) y su cargo ($1,29): quedan $63,49 para la profesional y $3,50 para MediConnect. |
+
+Con esto queda confirmado el punto 4: en un reembolso, la comisión de la plataforma
+se devuelve en proporción. El rechazo de Checkout Pro con `marketplace_fee` es del
+entorno de prueba y no de producción. La API de Orders no se probó.
+
 ## Alternativas consideradas
 
 - **Cobro centralizado y liquidación periódica por CBU.** Descartada: la plataforma
