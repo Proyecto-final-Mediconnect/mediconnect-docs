@@ -18,14 +18,16 @@ sus pistas de audio no llegan a la página
 ## Decisión
 
 - Cada navegador abre su micrófono y graba **solo su voz**, con `MediaRecorder`
-  (Opus, 24 kbps, un fragmento por minuto).
+  (Opus, 32 kbps, un fragmento por minuto).
 - Graba solo con consentimiento y con las dos personas en la sala.
-- Si el paciente rechaza la grabación después de que ya se subió audio, ese
-  audio se borra: los fragmentos y el objeto del bucket. Puede pasar porque el
-  backend permite cambiar la decisión hasta que registra el ingreso de los dos
-  (`joined_at`) y no verifica la presencia al recibir audio: que se grabe solo
-  con las dos personas en la sala lo aplica el navegador. Una consulta sin
-  consentimiento aceptado no se transcribe ni se resume.
+- El backend no recibe audio hasta que registra el ingreso de los dos
+  (`joined_at`); que se grabe solo con las dos personas en la sala lo aplica el
+  navegador. Y mientras no hayan entrado los dos, el paciente puede cambiar su
+  decisión sobre la grabación.
+- Si el paciente rechaza la grabación, el backend borra el audio que hubiera
+  subido: los fragmentos y el objeto del bucket. Si el bucket falla, lo levanta
+  la purga de 72 h. Una consulta sin consentimiento aceptado no se transcribe ni
+  se resume.
 - Silenciar en Daily silencia la grabación.
 - El backend decide la pista según el turno, cifra cada fragmento y guarda cuándo
   empezó cada grabación, para intercalar las dos por tiempo.
