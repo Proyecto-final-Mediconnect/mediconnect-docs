@@ -21,7 +21,7 @@ migran, el orden natural es hacerlo de a uno, cuando alguno haya que tocar.
 ## Convenciones
 
 - Un archivo por decisión: `ADR-NNN-<tema-en-kebab-case>.md`.
-- La numeración continúa la del Sprint 0; el próximo libre es el **ADR-029**.
+- La numeración continúa la del Sprint 0; el próximo libre es el **ADR-030**.
 - **Estados:** `Propuesto` · `Aceptado` · `Rechazado` · `Reemplazado por ADR-NNN`.
   Un ADR nace `Propuesto` y pasa a `Aceptado` cuando se aprueba el PR.
 - Sprint 0 §1.7.4: **las decisiones de arquitectura las toman dos
@@ -47,6 +47,7 @@ migran, el orden natural es hacerlo de a uno, cuando alguno haya que tocar.
 | [026](ADR-026-consentimiento-legal-versionado.md) | Consentimiento legal versionado y append-only | Propuesto |
 | [027](ADR-027-emails-transaccionales-con-resend.md) | Emails transaccionales con Resend | Propuesto |
 | [028](ADR-028-codigo-medipass.md) | Formato y uso del código MediPass | Propuesto |
+| [029](ADR-029-captura-del-audio-por-participante.md) | Cada participante graba su propio micrófono | Propuesto |
 
 ## ADR del Sprint 0 ampliados o reemplazados
 

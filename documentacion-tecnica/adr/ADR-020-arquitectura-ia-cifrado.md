@@ -2,6 +2,7 @@
 
 - **Estado:** Propuesto
 - **Fecha:** 2026-11-21
+- **Reemplazado en parte:** el punto 2 (captura del audio) fue reemplazado por el [ADR-029](ADR-029-captura-del-audio-por-participante.md); el resto sigue igual.
 - **Issue:** [ENG-202](https://linear.app/summercamp-pasantes/issue/ENG-202) · Épicas EP-06 (Historia Clínica) y EP-07 (IA Clínica)
 - **Autor:** Santino Magris
 - **Aceptado por:** _pendiente — requiere un segundo desarrollador (Sprint 0 §1.7.4)_
