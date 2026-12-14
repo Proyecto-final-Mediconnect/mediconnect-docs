@@ -1,10 +1,10 @@
 # ADR-016 — Tecnología de navegación de la app mobile
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado
 - **Fecha:** 2026-08-25
 - **Issue:** [ENG-110](https://linear.app/summercamp-pasantes/issue/ENG-110) · Épica EP-10 (Plataforma e Infraestructura)
 - **Autor:** Ignacio Patriarca
-- **Aceptado por:** _pendiente — requiere un segundo desarrollador (Sprint 0 §1.7.4)_
+- **Aceptado por:** _completar antes de mergear: los dos aprobadores del PR de ENG-156 y la fecha_
 - **Reemplaza / es reemplazado por:** —
 - **Relacionado:** ADR-003 (React Native + Expo), ENG-111 (addendum de alcance mobile), ENG-113 (shell mobile)
 

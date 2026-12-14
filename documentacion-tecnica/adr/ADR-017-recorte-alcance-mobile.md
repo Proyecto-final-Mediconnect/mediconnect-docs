@@ -1,16 +1,12 @@
 # ADR-017 — Distribución mobile sin publicación en App Store ni Google Play
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado
 - **Fecha:** 2026-08-27
 - **Issue:** [ENG-111](https://linear.app/summercamp-pasantes/issue/ENG-111) · Épica EP-10 (Plataforma e Infraestructura)
 - **Autor:** juan cruz garcía amadey
-- **Aceptado por:** _pendiente — requiere un segundo desarrollador (Sprint 0 §1.7.4)_
+- **Aceptado por:** _completar antes de mergear: los dos aprobadores del PR de ENG-156 y la fecha_
 - **Reemplaza / es reemplazado por:** reemplaza **parcialmente al ADR-003**, solo en lo referido a distribución en stores. La decisión de stack (React Native + Expo) se mantiene y sigue vigente.
 - **Relacionado:** ADR-016 (navegación mobile), ENG-112 (primer build de EAS), [addendum de alcance mobile](../../02-sprint-0/addendum-alcance-mobile.md)
-
-> **Nota sobre el índice.** La fila de este ADR en [`README.md`](README.md) se agrega
-> cuando ENG-110 mergee, que es el PR que crea ese archivo. Si este PR entra segundo,
-> la fila va acá; si entra primero, va en el de ENG-110.
 
 ## Contexto y planteo del problema
 
