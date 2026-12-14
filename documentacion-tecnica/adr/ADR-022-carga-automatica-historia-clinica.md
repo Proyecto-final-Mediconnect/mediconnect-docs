@@ -12,6 +12,7 @@
   - ENG-214: IA de la consulta.
   - ENG-136: datos de emergencia del MediPass.
   - ENG-246: implementación.
+  - ADR-030: reemplaza la parte que descartaba leer los PDF de estudios con IA (propuesto).
 
 ## Contexto y planteo del problema
 
