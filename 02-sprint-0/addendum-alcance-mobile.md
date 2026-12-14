@@ -28,50 +28,33 @@ sorpresa.
 | Bloque | Qué incluye | Historias |
 | --- | --- | --- |
 | Shell y navegación | Navegación raíz, tema, layout base | ENG-113 |
-| Autenticación | Login con sesión persistida | ENG-114 |
-| Turnos | Ver los turnos propios y cancelar uno futuro | ENG-115 |
-| Reserva | Buscar profesionales, ver su disponibilidad y reservar un turno (sin pago) | ENG-132, ENG-133 |
-| Videoconsulta | Entrar a la consulta propia desde el celular | ENG-131 |
-| Historia clínica | Lectura de la HC propia | ENG-116 |
-| MediPass | Ver el propio y generar el QR | ENG-117 |
-| Notificaciones push | EP-09 · en mobile hoy está ticketeado el push por mensajes nuevos | ENG-71 |
-| Build distribuible | El APK con el que se hace la demo | ENG-119 |
+| Cuenta | Registro, login con sesión persistida, consentimiento legal y datos personales | ENG-114, ENG-143, ENG-235, ENG-236 |
+| Turnos | Ver los turnos propios, cancelar y reprogramar | ENG-115, ENG-66, ENG-173 |
+| Reserva y pago | Buscar profesionales, reservar y pagar con MercadoPago | ENG-132, ENG-133, ENG-168 |
+| Videoconsulta | Probar cámara y micrófono, y entrar a la consulta propia | ENG-131, ENG-188 |
+| Chat | Mensajes y archivos con el profesional | ENG-152, ENG-102, ENG-250 |
+| Historia clínica | Lectura de la HC propia, carga de documentos y resumen de salud | ENG-116, ENG-164, ENG-246 |
+| MediPass | QR propio, tarjeta de emergencia, datos vitales y accesos | ENG-117, ENG-176 |
+| Notificaciones push | EP-09 · mensajes nuevos | ENG-71 |
+| Build distribuible | El APK con el que se hace la demo | ENG-119, ENG-232 |
 
-> **Ampliación propuesta el 01/10/2026, a confirmar por el equipo.** El acuerdo del
-> 15/08 dejaba la reserva y la cancelación de turnos en la web. Se suman a la app,
-> junto con entrar a la videoconsulta, porque son lo que el paciente hace con el
-> celular en la mano: sacar un turno, cancelarlo si no puede ir y atenderse donde
-> esté. Siguen siendo **solo del rol paciente** y no agregan trabajo de backend: los
-> endpoints son los mismos que usa la web (catálogo, disponibilidad, reserva,
-> cancelación y videoconsulta).
->
-> - La **cancelación** ya está hecha dentro de ENG-115.
-> - **Buscar y reservar** son ENG-132 y ENG-133. La reserva deja el turno sin pagar:
->   el pago con MercadoPago (ENG-63) sigue en la web hasta que haya una historia
->   mobile para eso, y la app avisa que hay que pagar antes de que ENG-101 libere el
->   turno.
-> - **Entrar a la videoconsulta** es ENG-131.
+> **Ampliación del alcance.** El acuerdo del 15/08 era más chico: dejaba en la web
+> la reserva, la cancelación, el pago y el chat. Esas funciones se sumaron después
+> a la app y están en `main` de `mediconnect-mobile` (relevado el 10/12/2026).
+> Siguen siendo **solo del rol paciente**. La tabla y el Anexo A reflejan lo
+> construido; la aprobación del Pull Request que las actualiza es la confirmación
+> del equipo.
 
-> **Punto abierto: ENG-118.** "Escanear un MediPass como consultante externo desde la
-> app mobile" es la única historia mobile del backlog que **no es del rol paciente**:
-> el que escanea es un profesional externo. O queda fuera de este alcance, o el
-> acuerdo se enuncia como "rol paciente **más** el escaneo de MediPass", que es la
-> otra mitad de la razón de ser del MediPass. Hay que resolverlo en una Planning; está
-> en `Backlog`, así que no bloquea nada todavía.
+> **ENG-118** (escanear un MediPass como consultante externo desde la app) se
+> canceló. Era la única historia mobile que no era del rol paciente: el consultante
+> usa la web.
 
 ### Lo que queda explícitamente afuera
 
 - **El rol profesional entero.** Agenda, la videoconsulta del lado del profesional,
   carga de historia clínica y cobros son web. No hay pantalla mobile para
   profesionales, y no la va a haber en este proyecto.
-- **El rol moderador**, que tampoco tiene pantalla en web (ver el procedimiento manual
-  de validación de matrículas, ENG-109).
-- **El rol profesional entero.** Agenda, videoconsulta, carga de historia clínica y
-  cobros son web. No hay pantalla mobile para profesionales, y no la va a haber en
-  este proyecto.
-- **El rol moderador.** La validación de matrículas no tiene pantalla en web: es un
-  procedimiento manual (ENG-109). La única pantalla de moderador en web es la de
-  reseñas (ENG-81), y tampoco va a mobile.
+- **El rol administrador**, que reemplazó al moderador (ENG-240). Es solo web.
 - **La publicación en App Store y Google Play.** Ver ADR-017.
 - **Build instalable de iOS.** No es solo la store: sin cuenta de Apple Developer paga
   no hay build propio que se instale en un iPhone, ni siquiera para distribución
@@ -119,11 +102,14 @@ El texto exacto para pegar en el Plan de Proyecto está en el [Anexo A](#anexo-a
 
 ### 2.3 El presupuesto incluye las cuentas de developer
 
-El presupuesto §6 tiene Apple Developer (USD 99/año) y Google Play (USD 25). Con este
-recorte no se compra ninguna de las dos.
+El presupuesto del Plan (§5.3.1) tiene Apple Developer (USD 99/año) y Google Play
+(USD 25). Con este recorte no se compra ninguna de las dos.
 
-**Resolución:** se quitan las dos líneas. El costo monetario del proyecto pasa de
-**USD 124** a **USD 0–20**. El texto exacto está en el [Anexo A](#anexo-a--texto-para-el-plan-de-proyecto).
+**Resolución:** se quitan las dos líneas. El costo monetario del primer año pasa de
+**USD 0–144** a **USD 0–20**. El texto exacto está en el
+[Anexo A](#anexo-a--texto-para-el-plan-de-proyecto).
+
+---
 
 ## 3. La diferencia con el paper y el póster
 
@@ -207,54 +193,67 @@ posteriores al spike".
   1.3.13.3  Shell de la aplicación
             Navegación raíz (ADR-016), tema y layout base.
 
-  1.3.13.4  Autenticación del paciente
-            Login, sesión persistente en secure storage, logout.
+  1.3.13.4  Cuenta del paciente
+            Registro, login con sesión persistente en secure storage,
+            consentimiento legal, datos personales y logout.
 
-  1.3.13.5  Turnos del paciente
-            Listado de los turnos propios y cancelación de un turno futuro.
-            Búsqueda de profesionales, disponibilidad y reserva. El pago
-            se hace por web.
+  1.3.13.5  Turnos y pagos
+            Búsqueda de profesionales, disponibilidad, reserva, pago con
+            MercadoPago, cancelación y reprogramación.
 
   1.3.13.6  Videoconsulta del paciente
-            Ingreso a la sala de la consulta propia.
+            Prueba de cámara y micrófono e ingreso a la consulta propia.
 
   1.3.13.7  Historia clínica del paciente
-            Lectura de la HC propia.
+            Lectura de la HC propia, carga de documentos y resumen de salud.
 
   1.3.13.8  MediPass
-            Visualización del MediPass propio y generación del código QR.
+            Código QR, tarjeta de emergencia, datos vitales e historial de
+            accesos.
 
-  1.3.13.9  Notificaciones push
-            Registro del dispositivo y recepción de notificaciones (EP-09).
+  1.3.13.9  Chat y notificaciones push
+            Mensajes y archivos con el profesional; push (EP-09).
 
   1.3.13.10 Verificación manual en emulador
             Ejecución del checklist de testing manual en emulador Android
             por cada historia mobile.
 
 Exclusiones explícitas de este paquete:
-  - Pantallas del rol profesional y del rol moderador.
-  - Pago de turnos (se hace por web).
+  - Pantallas del rol profesional y del rol administrador.
+  - Escaneo de un MediPass como consultante externo (se hace por web).
   - Publicación en App Store y Google Play (ADR-017).
   - Build instalable de iOS.
   - Suite E2E automatizada con Detox: la tarea queda en el backlog.
 ```
 
-### A.2 — Presupuesto §6: líneas a quitar
+### A.2 — Presupuesto (§5.3.1 y §5.4)
 
 ```
-QUITAR:
-  Apple Developer Program ......... USD 99 / año
-  Google Play Developer ........... USD 25 (único)
+§5.3.1, tabla — QUITAR las filas:
+  Apple Developer Program ......... $99 / año
+  Google Play Developer ........... $25 (una vez)
 
-MOTIVO:
-  ADR-017 — la app no se publica en App Store ni en Google Play.
-  La distribución es interna con EAS Build (Android).
+§5.3.1, párrafo de introducción — REEMPLAZAR por:
+  El desarrollo no tiene costos monetarios fijos. La app mobile no se publica
+  en App Store ni en Google Play (ADR-017): se distribuye internamente con EAS
+  Build, solo para Android.
 
-COSTO MONETARIO DEL PROYECTO:
-  antes ..... USD 124
-  ahora ..... USD 0 a 20
+§5.3.1, párrafo del total — REEMPLAZAR por:
+  Costo monetario total de desarrollo (MVP académico): aproximadamente $0 a
+  $20 USD, según el consumo de IA.
+
+§5.4, fila "Infraestructura del MVP (primer año)":
+  antes ..... $0 - $144 USD
+  ahora ..... $0 - $20 USD
 ```
 
-El rango **0 a 20** y no cero fijo: el plan gratuito de EAS Build tiene una cuota
-mensual de builds, y si en algún sprint hay que pasarla el costo es por build. Hasta
-hoy no pasó.
+### A.3 — Historial de revisión
+
+```
+| 1.1 | <fecha en que se pega> | Equipo MediConnect | Se agrega el paquete
+de trabajo 1.3.13 Aplicación Mobile a la WBS y se quitan las cuentas de
+desarrollador del presupuesto (ADR-017). |
+```
+
+El diagrama de la §3.1.2 (`WBS_MediConnect.png`) tampoco tiene el módulo mobile:
+hay que agregar la caja "Aplicación Mobile" en la rama Desarrollo.
