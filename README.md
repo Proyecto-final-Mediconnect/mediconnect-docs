@@ -11,6 +11,7 @@ mediconnect-docs/
 ├── README.md                  # este archivo
 ├── 01-inicio-proyecto/        # estudio inicial, plan de proyecto
 ├── 02-sprint-0/               # working agreement, gestión config, arquitectura, testing, USM
+├── 03-manuales/               # manual de usuario por rol
 ├── 03-sprints/                # informes y retrospectivas por sprint
 ├── documentacion-tecnica/     # ⭐ ADRs (`adr/`), spikes (`spikes/`) y seguridad (`seguridad/`)
 ├── modelo-de-datos/           # ⭐ esquema de base de datos, DER y normalización
@@ -47,6 +48,12 @@ y después se pega allá:
 - [Addendum — Alcance de la aplicación mobile](./02-sprint-0/addendum-alcance-mobile.md)
   (ENG-111): el alcance mobile acordado en la Planning del 15/08/2026, el paquete de
   WBS que faltaba y el presupuesto sin las cuentas de developer.
+
+## Manuales
+
+- [Manual de usuario por rol](./03-manuales/manual-de-usuario.md) (ENG-159): Paciente (web y
+  mobile), Profesional (solo web), Administrador (solo web) y consultante externo del MediPass.
+  El PDF para el Drive lo exporta el equipo a partir de este fuente.
 
 ## Convenciones
 
